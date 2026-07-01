@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail - Tu hipoteca para tu primera vivienda - BBVA</title>
+    <link rel="icon" href="https://www.bbva.es/favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Bitter:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Google Sans', 'Inter', sans-serif; background-color: #f6f8fc; }
+        .app-wrapper { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .email-item { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); display: none; }
+        .email-item.active { display: block; }
+        .email-item.visible { opacity: 1; transform: translateY(0); }
+        .clean-email { font-family: 'Montserrat', sans-serif; color: #333333; }
+        .bbva-blue { color: #004481; }
+        .bbva-bg-blue { background-color: #004481; }
+        .bbva-accent { color: #1464A5; }
+        .btn-agentforce { background-color: #f0f7fc; color: #004481; padding: 8px 20px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid #004481; letter-spacing: 0.5px; }
+        .btn-primary { background-color: #004481; color: white; width: 100%; padding: 14px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; display: block; text-decoration: none; transition: background 0.3s; }
+        .btn-primary:hover { background-color: #003366; }
+        .nav-item { display: flex; align-items: center; padding: 0 12px 0 26px; height: 32px; font-size: 14px; color: #202124; border-radius: 0 16px 16px 0; margin-right: 16px; cursor: pointer; }
+        .nav-item:hover { background-color: #f1f3f4; }
+        .nav-item.active { background-color: #d3e3fd; color: #041e49; font-weight: 600; }
+        .nav-item i { width: 24px; font-size: 16px; margin-right: 18px; color: #444746; }
+        .nav-item.active i { color: #041e49; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bdc1c6; }
+        .typing-cursor { animation: blink 1s step-end infinite; font-weight: normal; color: #004481; margin-left: 2px; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .message-banner { display: none; background-color: #f9edbe; border: 1px solid #f0c36d; padding: 6px 12px; font-size: 13px; color: #000; border-radius: 2px; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); opacity: 0; transform: translateY(5px); align-items: center; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); width: max-content; margin-left: auto; margin-right: 8px; margin-bottom: 20px; margin-top: -12px; position: relative; z-index: 10; }
+        .message-banner.visible-banner { display: flex; opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) { .message-banner { margin-right: 0; margin-left: auto; } }
+        .banner-link { color: #000; text-decoration: underline; cursor: pointer; margin-left: 2px; }
+        .banner-link:hover { opacity: 0.7; }
+        .bbva-logo-text { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: 0.08em; color: white; font-size: 22px; line-height: 1; }
+        .bbva-logo-text-lg { font-family: 'Inter', sans-serif; font-weight: 900; letter-spacing: 0.04em; color: #072146; font-size: 44px; line-height: 1; }
+        .bbva-serif { font-family: 'Bitter', 'PT Serif', Georgia, serif; letter-spacing: -0.01em; }
+        .bbva-navy { color: #072146; }
+        .btn-bbva { background-color: #1973E5; color: white; padding: 14px 40px; border-radius: 999px; font-weight: 700; font-size: 15px; display: inline-block; text-decoration: none; box-shadow: 0 2px 6px rgba(25, 115, 229, 0.25); transition: background 0.2s; text-align: center; }
+        .btn-bbva:hover { background-color: #0d5cb8; }
+        .hero-grad { background: linear-gradient(135deg, #004481 0%, #1464A5 100%); }
+    </style>
+</head>
+<body>
+    <!-- CONFIG MODAL placeholder -->
+    <div id="configModal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[100] flex items-center justify-center transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-[400px] max-w-[90%] border border-gray-100">
+            <div class="text-center mb-6 bg-[#004481] py-5 rounded-lg flex items-center justify-center">
+                <span class="bbva-logo-text" aria-label="BBVA">BBVA</span>
+            </div>
+            <div class="text-center mb-6">
+                <h2 class="text-xl font-bold text-[#004481]">Demo Asistente Hipotecas BBVA</h2>
+                <p class="text-sm text-gray-500 mt-1">Controla cuándo responde la IA al enviar un email</p>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800 mb-3">Respuestas del Agente:</label>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="mode" value="manual" checked class="w-4 h-4 text-[#004481] focus:ring-[#004481]">
+                            <div>
+                                <span class="text-sm font-medium text-gray-800 block">Manual</span>
+                                <span class="text-xs text-gray-500">Pulsa una tecla para que la IA responda</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="mode" value="auto" class="w-4 h-4 text-[#004481] focus:ring-[#004481]">
+                            <div>
+                                <span class="text-sm font-medium text-gray-800 block">Automático</span>
+                                <span class="text-xs text-gray-500">Responde tras el retardo configurado</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div id="delayConfig" class="opacity-50 pointer-events-none transition-opacity duration-200 bg-gray-50 p-4 rounded-lg border border-gray-100">
+                    <label class="block text-sm font-semibold text-gray-800 mb-2">Tiempo de respuesta IA:</label>
+                    <div class="flex items-center gap-3">
+                        <input type="number" id="timeDelay" value="2.5" min="0.5" step="0.5" class="w-24 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#004481] focus:ring-1 focus:ring-[#004481] text-center font-medium">
+                        <span class="text-sm text-gray-600">segundos</span>
+                    </div>
+                </div>
+            </div>
+            <button id="startBtn" class="w-full mt-8 bg-[#1464A5] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#0d4d80] transition shadow-md flex justify-center items-center gap-2 tracking-wide">
+                <i class="fa-solid fa-play text-xs"></i> INICIAR DEMO
+            </button>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <header class="flex items-center justify-between px-4 py-2 bg-[#f6f8fc] shrink-0">
+            <div class="flex items-center gap-4 w-[238px] shrink-0">
+                <div class="p-3 rounded-full hover:bg-gray-200 cursor-pointer transition">
+                    <i class="fa-solid fa-bars text-gray-600 text-[18px]"></i>
+                </div>
+                <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_1x_r5.png" alt="Gmail" class="h-10">
+            </div>
+            <div class="flex-1 max-w-[720px] px-2">
+                <div class="bg-[#eaf1fb] hover:bg-white hover:shadow flex items-center px-4 py-2.5 rounded-full transition-all">
+                    <i class="fa-solid fa-magnifying-glass text-gray-600 ml-1 mr-4"></i>
+                    <input type="text" placeholder="Buscar correo" class="bg-transparent border-none outline-none w-full text-[15px] text-gray-700">
+                    <i class="fa-solid fa-sliders text-gray-600 ml-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"></i>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0 px-2 text-gray-600">
+                <div class="p-2.5 rounded-full hover:bg-gray-200 cursor-pointer"><i class="fa-regular fa-circle-question text-[20px]"></i></div>
+                <div class="p-2.5 rounded-full hover:bg-gray-200 cursor-pointer"><i class="fa-solid fa-gear text-[20px]"></i></div>
+                <div class="p-2.5 rounded-full hover:bg-gray-200 cursor-pointer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L13.8 8.4C14.4 10.5 16 12 18 12.6L24 14.4L18 16.2C16 16.8 14.4 18.3 13.8 20.4L12 26.4L10.2 20.4C9.6 18.3 8 16.8 6 16.2L0 14.4L6 12.6C8 12 9.6 10.5 10.2 8.4L12 2Z" transform="scale(0.83) translate(2.4 -1.2)" fill="url(#gemGrad)"/>
+                        <defs><linearGradient id="gemGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#4285F4"/><stop offset="0.5" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="p-2.5 rounded-full hover:bg-gray-200 cursor-pointer mr-2"><i class="fa-solid fa-table-cells-large text-[18px]"></i></div>
+                <div class="w-8 h-8 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-sm cursor-pointer ring-2 ring-white">L</div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <aside class="w-[256px] hidden md:flex flex-col bg-[#f6f8fc] shrink-0 py-2">
+                <div class="pl-2 mb-4">
+                    <button class="bg-[#c2e7ff] hover:bg-[#b5defb] text-[#001d35] flex items-center gap-4 px-4 py-3.5 rounded-2xl font-medium text-[14px] transition shadow-sm mx-2">
+                        <i class="fa-solid fa-pencil text-[18px]"></i>
+                        Redactar
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto">
+                    <div class="nav-item active">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span class="flex-1">Recibidos</span>
+                        <span class="text-xs font-bold mr-1">8</span>
+                    </div>
+                    <div class="nav-item"><i class="fa-regular fa-star"></i><span class="flex-1">Destacados</span></div>
+                    <div class="nav-item"><i class="fa-regular fa-clock"></i><span class="flex-1">Pospuestos</span></div>
+                    <div class="nav-item"><i class="fa-regular fa-bookmark"></i><span class="flex-1">Importantes</span></div>
+                    <div class="nav-item"><i class="fa-regular fa-paper-plane"></i><span class="flex-1">Enviados</span></div>
+                </div>
+            </aside>
+
+            <div class="flex-1 bg-white md:rounded-2xl md:mr-4 md:mb-4 shadow-sm flex flex-col overflow-hidden relative">
+                <div class="sticky top-0 bg-white px-2 py-2 flex items-center justify-between text-[#444746] z-10">
+                    <div class="flex items-center gap-1">
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer"><i class="fa-solid fa-arrow-left text-[15px]"></i></div>
+                        <div class="w-[1px] h-5 bg-gray-200 mx-2"></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Archivar"><i class="fa-solid fa-box-archive text-[15px]"></i></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Marcar como spam"><i class="fa-solid fa-circle-exclamation text-[15px]"></i></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Eliminar"><i class="fa-regular fa-trash-can text-[15px]"></i></div>
+                        <div class="w-[1px] h-5 bg-gray-200 mx-2"></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Marcar como no leído"><i class="fa-regular fa-envelope text-[15px]"></i></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Mover a"><i class="fa-regular fa-folder text-[15px]"></i></div>
+                        <div class="p-2.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer" title="Más"><i class="fa-solid fa-ellipsis-vertical text-[15px]"></i></div>
+                    </div>
+                    <div class="flex items-center gap-2 pr-2 text-[12px] text-gray-500">
+                        <span>20 de 17.068</span>
+                        <div class="p-1.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer"><i class="fa-solid fa-chevron-left text-[12px]"></i></div>
+                        <div class="p-1.5 rounded-full hover:bg-[#f1f3f4] cursor-pointer"><i class="fa-solid fa-chevron-right text-[12px]"></i></div>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto px-4 md:px-14 py-4" id="scrollContainer">
+                    <div class="flex items-center justify-between mb-8 pl-12 pr-4 mt-2">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <h1 class="text-[22px] text-[#1f1f1f] font-normal leading-tight">Tu hipoteca para tu primera vivienda</h1>
+                            <span class="bg-[#e8eaed] text-[#3c4043] text-[11px] font-medium px-2 py-0.5 rounded flex items-center gap-1.5 cursor-pointer hover:bg-gray-300">
+                                Recibidos <i class="fa-solid fa-xmark text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 1: PRIMER CONTACTO BBVA -->
+                    <div class="email-item mb-2" id="email1">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA <span class="text-xs font-normal text-gray-500">&lt;hipotecas@bbva.es&gt;</span></span>
+                                        <span class="text-xs text-gray-500 flex items-center gap-1">para mí <i class="fa-solid fa-caret-down text-[10px]"></i></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">lun, 22 jun, 09:15 (hace 3 días)</span>
+                                        <i class="fa-regular fa-star cursor-pointer hover:text-gray-700"></i>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon1" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-4 pb-8 border-b border-gray-100 relative">
+                            <div class="bg-[#e6e9ee] -mx-4 md:-mx-14 px-4 md:px-14 py-8">
+                            <div class="max-w-[640px] mx-auto">
+                                <div class="flex justify-between items-center px-2 pb-3 text-[11px] text-gray-500">
+                                    <a class="underline hover:no-underline cursor-pointer" href="#">Si no puedes ver este correo haz clic aquí</a>
+                                    <span class="uppercase tracking-wider">Publicidad</span>
+                                </div>
+                                <div class="bg-white clean-email overflow-hidden">
+                                    <div class="px-8 pt-8 pb-2">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/BBVA_2025.png" alt="BBVA" style="height: 40px; width: auto; display: block;">
+                                    </div>
+                                    <div class="px-8 pt-6 pb-6">
+                                        <p class="text-[15px] font-bold bbva-navy mb-3">Hipoteca Fija BBVA</p>
+                                        <h1 class="bbva-serif bbva-navy font-bold leading-[1.1]" style="font-size: 34px;">De la simulación a tu llave, sin sobresaltos</h1>
+                                    </div>
+                                    <div class="px-8 pb-6">
+                                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" alt="Hipoteca BBVA" class="w-full h-56 object-cover rounded-sm" onerror="this.style.display='none'">
+                                    </div>
+                                    <div class="px-8 pb-6 text-[15px] leading-relaxed bbva-navy">
+                                        <p><strong>MARÍA</strong>, vimos que ayer estuviste en nuestro simulador viendo una operación de <strong>240.000&nbsp;€ con 60.000&nbsp;€ de entrada</strong>. Un buen momento para dejar los números claros.</p>
+                                        <p class="mt-4">Con tu nómina domiciliada tienes acceso a la <strong>Hipoteca Fija bonificada</strong>, <strong>sin comisión de apertura</strong> y con la <strong>tasación gratis</strong>. Y lo mejor: <strong>sin consulta a CIRBE</strong> hasta que tú lo decidas.</p>
+                                    </div>
+                                    <div class="px-8 pb-10 text-center">
+                                        <a href="#" class="btn-bbva">Hablar con el asistente</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#f5f5f7] px-8 py-8">
+                                    <h2 class="bbva-serif bbva-navy font-bold text-[26px] leading-tight">Y si prefieres verlo con calma…</h2>
+                                    <p class="mt-4 text-[14px] bbva-navy leading-relaxed">Puedes <strong>responder directamente a este correo</strong> contándonos lo que tengas en mente. Nuestro asistente IA te acompaña paso a paso:</p>
+
+                                    <div class="grid grid-cols-3 gap-3 mt-6">
+                                        <div class="bg-white p-4 rounded-md text-center">
+                                            <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style="background: #FEE58C;">
+                                                <i class="fa-solid fa-calculator text-[18px] bbva-navy"></i>
+                                            </div>
+                                            <p class="text-[14px] font-bold bbva-navy">Simula tu cuota</p>
+                                            <p class="text-[12px] bbva-navy mt-2 leading-snug">Fijo, mixto o variable — comparamos las tres.</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-md text-center">
+                                            <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style="background: #D0C6EB;">
+                                                <i class="fa-regular fa-file-lines text-[18px] bbva-navy"></i>
+                                            </div>
+                                            <p class="text-[14px] font-bold bbva-navy">Gastos de compra</p>
+                                            <p class="text-[12px] bbva-navy mt-2 leading-snug">ITP, notaría, registro. Sin sorpresas.</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-md text-center">
+                                            <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-3" style="background: #A9DCE0;">
+                                                <i class="fa-regular fa-calendar-check text-[18px] bbva-navy"></i>
+                                            </div>
+                                            <p class="text-[14px] font-bold bbva-navy">Cita con gestor</p>
+                                            <p class="text-[12px] bbva-navy mt-2 leading-snug">Si te encaja, cerramos con humano.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mt-8">
+                                        <a href="#" class="btn-bbva">Ver planes</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white px-8 py-8">
+                                    <p class="text-[14px] font-bold bbva-navy mb-4">Opera y consulta en:</p>
+                                    <div class="grid grid-cols-4 gap-2">
+                                        <div class="bg-[#f5f5f7] rounded-md p-3 text-center">
+                                            <i class="fa-solid fa-phone text-[18px] bbva-navy mb-2 block"></i>
+                                            <p class="text-[11px] font-bold bbva-navy">900 10 28 01</p>
+                                        </div>
+                                        <div class="bg-[#f5f5f7] rounded-md p-3 text-center">
+                                            <i class="fa-regular fa-note-sticky text-[18px] bbva-navy mb-2 block"></i>
+                                            <p class="text-[11px] font-bold bbva-navy">bbva.es</p>
+                                        </div>
+                                        <div class="bg-[#f5f5f7] rounded-md p-3 text-center">
+                                            <i class="fa-solid fa-table-cells-large text-[18px] bbva-navy mb-2 block"></i>
+                                            <p class="text-[11px] font-bold bbva-navy">BBVA Apps</p>
+                                        </div>
+                                        <div class="bg-[#f5f5f7] rounded-md p-3 text-center">
+                                            <i class="fa-regular fa-credit-card text-[18px] bbva-navy mb-2 block"></i>
+                                            <p class="text-[11px] font-bold bbva-navy">Tu cajero</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white px-8 pb-8 pt-2 text-[11px] text-gray-500 leading-relaxed">
+                                    <p class="mb-3"><img src="https://upload.wikimedia.org/wikipedia/commons/3/32/BBVA_2025.png" alt="BBVA" style="height: 20px; width: auto; display: block;"></p>
+                                    <p class="font-bold bbva-navy mb-2">AVISO LEGAL:</p>
+                                    <p>Este mensaje ha sido enviado por un sistema automático. Puedes responder directamente al correo — el asistente IA de BBVA leerá tu respuesta y te contestará por el mismo canal. Para más información, consulta <a class="underline" href="#">Aspectos relativos a la seguridad</a>.</p>
+                                    <p class="mt-3">Si no deseas seguir recibiendo comunicaciones comerciales o publicitarias a través de este canal, haz <a class="underline" href="#">clic aquí</a>.</p>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea1">
+                                <button id="replyBtn1" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 1: MARÍA RESPONDE EXPLICANDO SU SITUACIÓN -->
+                    <div class="email-item pt-4" id="compose1">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA <span class="text-gray-500">&lt;hipotecas@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[120px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody1" class="hidden">
+                                        <p>¡Hola!</p>
+                                        <p class="mt-2">Sí, ayer estuve en el simulador. Os cuento un poco el contexto para que me ayudéis mejor:</p>
+                                        <p class="mt-2">Es mi <strong>primera vivienda</strong>. El piso vale <strong>240.000&nbsp;€</strong> y entre mi pareja y yo tenemos <strong>60.000&nbsp;€ ahorrados</strong> para la entrada, más otros <strong>20.000&nbsp;€</strong> aparte para los gastos de la compra. Los dos tenemos nómina indefinida (yo <strong>2.400&nbsp;€ netos/mes</strong>, mi pareja <strong>2.100&nbsp;€</strong>) y ninguna otra deuda.</p>
+                                        <p class="mt-3">Lo que más nos ronda es la <strong>cuota mensual</strong>: no sabemos si nos conviene más <strong>25 o 30 años</strong>, ni si es mejor <strong>tipo fijo o mixto</strong>. Vamos muy verdes con lo del Euribor y el LTV, la verdad. ¿Cómo lo veis?</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn1" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 2: PREGUNTA ENVIADA -->
+                    <div class="email-item pt-4" id="email2">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:07 (hace 2 horas)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>¡Hola!</p>
+                                <p class="mt-2">Sí, ayer estuve en el simulador. Os cuento un poco el contexto para que me ayudéis mejor:</p>
+                                <p class="mt-2">Es mi <strong>primera vivienda</strong>. El piso vale <strong>240.000&nbsp;€</strong> y entre mi pareja y yo tenemos <strong>60.000&nbsp;€ ahorrados</strong> para la entrada, más otros <strong>20.000&nbsp;€</strong> aparte para los gastos de la compra. Los dos tenemos nómina indefinida (yo <strong>2.400&nbsp;€ netos/mes</strong>, mi pareja <strong>2.100&nbsp;€</strong>) y ninguna otra deuda.</p>
+                                <p class="mt-3">Lo que más nos ronda es la <strong>cuota mensual</strong>: no sabemos si nos conviene más <strong>25 o 30 años</strong>, ni si es mejor <strong>tipo fijo o mixto</strong>. Vamos muy verdes con lo del Euribor y el LTV, la verdad. ¿Cómo lo veis?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 3: IA BBVA PROPONE 2 OPCIONES (25 vs 30 años) -->
+                    <div class="email-item pt-4" id="email3">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:08 (hace 2 horas)</span>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon2" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Hola María, gracias por darnos el contexto tan claro. Con lo que me cuentas ya se puede dibujar la operación con mucha precisión: pedís <strong>180.000&nbsp;€</strong> sobre un piso de <strong>240.000&nbsp;€</strong>, que es un <strong>LTV del 75%</strong> — el tramo más cómodo, muy por debajo del 80% donde empiezan a ajustarse las condiciones.</p>
+                                <p class="mt-3">Vuestros ingresos conjuntos son <strong>4.500&nbsp;€ netos/mes</strong>, así que la referencia sana está en <strong>~1.575&nbsp;€ de cuota máxima</strong> (regla del 35%). Estáis muy holgados. Antes de meternos con fijo o mixto, <strong>lo primero es decidir plazo</strong>, porque eso condiciona todo lo demás. Te dejo las dos alternativas más habituales para primera vivienda con condiciones bonificadas BBVA:</p>
+
+                                <div class="flex flex-col lg:flex-row gap-4 py-4 mb-2">
+                                    <div class="flex-1 bg-white border border-gray-200 hover:border-[#1464A5] transition rounded-xl overflow-hidden shadow-sm flex flex-col">
+                                        <div class="h-32 hero-grad relative flex items-center justify-center">
+                                            <i class="fa-solid fa-bolt text-white text-5xl opacity-90"></i>
+                                        </div>
+                                        <div class="p-4 flex-1 flex flex-col">
+                                            <h4 class="font-bold text-[#004481] text-[15px] leading-tight">Fija a 25 años</h4>
+                                            <p class="text-[11px] text-[#1464A5] mt-1 font-bold uppercase tracking-wide">TIN 3,10% • Cuota mayor</p>
+                                            <p class="text-[12px] text-gray-700 mt-2 leading-relaxed flex-1">Cuota estable de <strong>~866&nbsp;€/mes</strong> durante toda la vida del préstamo. Ratio cuota/ingresos <strong>19%</strong>, muy sano. Pagáis <strong>~78.900&nbsp;€ de intereses</strong> totales. Terminas con 59 años, libre de hipoteca antes de la jubilación.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-white border border-gray-200 hover:border-[#1464A5] transition rounded-xl overflow-hidden shadow-sm flex flex-col">
+                                        <div class="h-32 hero-grad relative flex items-center justify-center">
+                                            <i class="fa-solid fa-feather text-white text-5xl opacity-90"></i>
+                                        </div>
+                                        <div class="p-4 flex-1 flex flex-col">
+                                            <h4 class="font-bold text-[#004481] text-[15px] leading-tight">Fija a 30 años</h4>
+                                            <p class="text-[11px] text-[#1464A5] mt-1 font-bold uppercase tracking-wide">TIN 3,25% • Cuota más baja</p>
+                                            <p class="text-[12px] text-gray-700 mt-2 leading-relaxed flex-1">Cuota de <strong>~783&nbsp;€/mes</strong>, unos 83&nbsp;€ menos al mes. Ratio cuota/ingresos <strong>17%</strong>. A cambio, pagáis <strong>~101.900&nbsp;€ de intereses</strong> totales (~23.000&nbsp;€ más). Te da más colchón, pero cuesta.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mt-2 font-semibold text-[#004481]">Con vuestros ingresos os cabe la de 25 años sin agobio y os ahorra más de 20.000&nbsp;€. Salvo que queráis reservar liquidez para reformas, obras o llegada de hijos, <strong>yo iría a 25 años fija</strong>. ¿Qué prioridad tenéis: cuota baja o coste total menor?</p>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea2">
+                                <button id="replyBtn2" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 2: MARÍA ELIGE 25a Y PREGUNTA POR MIXTA -->
+                    <div class="email-item pt-4" id="compose2">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA Asistente <span class="text-gray-500">&lt;asistente@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[100px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody2" class="hidden">
+                                        <p>Me convence lo de <strong>25 años</strong>, la verdad. La cuota entra sin agobio y me da rabia pagar 23.000&nbsp;€ más por 83&nbsp;€ de diferencia mensual.</p>
+                                        <p class="mt-2">Pero antes de cerrarlo con fija, me han hablado de la <strong>hipoteca mixta</strong>. ¿Nos merece la pena mirarla? Nos preocupa un poco lo del Euribor — si vuelve a subir dentro de 10 años, no queremos llevarnos un susto. ¿Cómo la comparáis con la fija de 25 años?</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn2" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4: PREGUNTA ENVIADA -->
+                    <div class="email-item pt-4" id="email4">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:30 (hace 30 minutos)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Me convence lo de <strong>25 años</strong>, la verdad. La cuota entra sin agobio y me da rabia pagar 23.000&nbsp;€ más por 83&nbsp;€ de diferencia mensual.</p>
+                                <p class="mt-2">Pero antes de cerrarlo con fija, me han hablado de la <strong>hipoteca mixta</strong>. ¿Nos merece la pena mirarla? Nos preocupa un poco lo del Euribor — si vuelve a subir dentro de 10 años, no queremos llevarnos un susto. ¿Cómo la comparáis con la fija de 25 años?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.1: IA COMPARA MIXTA VS FIJA -->
+                    <div class="email-item pt-4" id="email4_1">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:32 (hace 28 minutos)</span>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon4_1" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Muy buena pregunta, María — y muy común. La mixta se ve muy atractiva los primeros años porque el tramo fijo suele ser más bajo que una fija a 25 años, pero ojo con lo que viene después. Te la comparo con la fija que ya te había puesto:</p>
+                                <ul class="mt-3 space-y-3">
+                                    <li><i class="fa-solid fa-scale-balanced text-[#1464A5] w-5"></i> <strong>Mixta 10 años fijos + variable:</strong> primer tramo TIN <strong>2,80%</strong> → cuota <strong>~834&nbsp;€/mes</strong>. A partir del año 11, pasa a <strong>Euribor + 0,75%</strong>. Con el Euribor actual (~2,4%), la cuota subiría a <strong>~915&nbsp;€/mes</strong>. Si el Euribor se va al 4% (como en 2023), sube a <strong>~1.070&nbsp;€/mes</strong>.</li>
+                                    <li><i class="fa-solid fa-shield-halved text-[#1464A5] w-5"></i> <strong>Fija 25 años (mi recomendación):</strong> cuota <strong>~866&nbsp;€/mes</strong> estable durante toda la vida. Sabéis exactamente qué pagáis en 2035, 2045, y 2050. Ahorra un pequeño susto si el Euribor vuelve a picos como los de 2007 o 2023.</li>
+                                </ul>
+                                <p class="mt-4">La mixta la eligen quienes esperan <strong>amortizar anticipadamente</strong> en los primeros 8-10 años (herencia, venta de otra propiedad, bonus). Si vuestro plan es pagar la cuota mes a mes durante los 25 años completos, la fija os da <strong>previsibilidad y no depende del ciclo</strong>. Diferencia entre las dos: unos 32&nbsp;€/mes hoy — muy poco para asumir el riesgo del año 11 en adelante.</p>
+                                <div class="mt-4 p-5 bg-[#f0f7fc] border border-[#cce4f1] rounded-xl shadow-sm">
+                                    <p class="text-[#004481]"><strong>Recomendación:</strong> <strong>Fija 25 años a TIN 3,10%</strong>. Estable, predecible, y con vuestros ingresos os deja margen para vivir bien. Pero es vuestra llamada — si os veis amortizando fuerte los primeros años, cuéntamelo y le damos otra vuelta.</p>
+                                </div>
+                                <p class="mt-4">Antes de seguir con gastos y bonificaciones, ¿tenéis idea aproximada de cuánto os cuesta <strong>la compra completa</strong> (impuestos, notaría, tasación)? Es lo siguiente que suele preocupar.</p>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea4_1">
+                                <button id="replyBtn4_1" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 2.5: MARÍA CONFIRMA FIJA Y PREGUNTA GASTOS -->
+                    <div class="email-item pt-4" id="compose2_5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA Asistente <span class="text-gray-500">&lt;asistente@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[80px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody2_5" class="hidden">
+                                        <p>Cerrado, entonces: <strong>fija 25 años</strong>. Lo del año 11 con Euribor al 4% nos ha convencido, no estamos para sustos.</p>
+                                        <p class="mt-2">No pensamos amortizar antes, la idea es ir pagando la cuota y ya. Y sobre los gastos, la verdad es que <strong>ni idea</strong>. Alguien nos habló de "un 10-12% de la vivienda", pero no sabemos si incluye lo del banco, la tasación, los impuestos... ¿nos podéis desglosar cuánto necesitamos tener aparte de la entrada?</p>
+                                        <p class="mt-2">Tenemos <strong>20.000&nbsp;€ apartados</strong> pensando en eso. ¿Nos llega?</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn2_5" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.2: CONFIRMACIÓN FIJA + PREGUNTA GASTOS ENVIADA -->
+                    <div class="email-item pt-4" id="email4_2">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:35 (hace 25 minutos)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Cerrado, entonces: <strong>fija 25 años</strong>. Lo del año 11 con Euribor al 4% nos ha convencido, no estamos para sustos.</p>
+                                <p class="mt-2">No pensamos amortizar antes, la idea es ir pagando la cuota y ya. Y sobre los gastos, la verdad es que <strong>ni idea</strong>. Alguien nos habló de "un 10-12% de la vivienda", pero no sabemos si incluye lo del banco, la tasación, los impuestos... ¿nos podéis desglosar cuánto necesitamos tener aparte de la entrada?</p>
+                                <p class="mt-2">Tenemos <strong>20.000&nbsp;€ apartados</strong> pensando en eso. ¿Nos llega?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.3: IA DESGLOSA GASTOS + BONIFICACIÓN -->
+                    <div class="email-item pt-4" id="email4_3">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:36 (hace 24 minutos)</span>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon4_3" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Perfecto, María. Buena noticia: <strong>los 20.000&nbsp;€ os llegan justos, pero os llegan</strong>. Te lo desgloso para que quede claro qué paga cada parte:</p>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 my-4 max-w-lg">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <span class="text-sm text-gray-600">Vivienda</span>
+                                        <span class="text-sm font-semibold text-right">240.000&nbsp;€ (Comunidad de Madrid)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-sm text-gray-600">ITP 6% (vivienda usada)</span>
+                                        <span class="text-sm font-semibold">14.400&nbsp;€</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-sm text-gray-600">Notaría + Registro</span>
+                                        <span class="text-sm font-semibold">~1.400&nbsp;€</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-sm text-gray-600">Gestoría</span>
+                                        <span class="text-sm font-semibold">~450&nbsp;€</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-sm text-gray-600">Tasación</span>
+                                        <span class="text-sm font-semibold text-[#16a34a]">0&nbsp;€ (la asume BBVA)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-sm text-gray-600">Comisión apertura hipoteca</span>
+                                        <span class="text-sm font-semibold text-[#16a34a]">0&nbsp;€ (bonificada)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-3 border-t border-gray-200 mt-2">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-[#004481]">Total gastos de compra</span>
+                                            <span class="text-[10px] text-[#16a34a] font-bold uppercase tracking-wider mt-1">Tasación gratis</span>
+                                            <span class="text-[10px] text-[#16a34a] font-bold uppercase tracking-wider">Sin comisión apertura</span>
+                                        </div>
+                                        <div class="text-right flex items-center gap-2 mt-1">
+                                            <span class="text-sm line-through text-gray-400">18.900&nbsp;€</span>
+                                            <span class="text-xl font-black text-[#004481]">16.250&nbsp;€</span>
+                                        </div>
+                                    </div>
+                                    <button class="w-full mt-4 bg-[#004481] hover:bg-[#003366] text-white font-bold py-2.5 rounded-lg flex justify-center items-center gap-2 transition cursor-pointer text-xs tracking-wide">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> VER DESGLOSE COMPLETO
+                                    </button>
+                                </div>
+
+                                <p class="mt-4">Con esto, os quedan <strong>~3.750&nbsp;€ de colchón</strong> sobre los 20.000&nbsp;€ que tenéis apartados. No os quedáis sin ahorros para vivir el primer mes.</p>
+
+                                <p class="mt-4">Y ya que hemos llegado a números finos: BBVA tiene un <strong>programa de bonificación opcional</strong> que rebaja el TIN si domiciliáis la nómina y contratáis alguno de los dos seguros habituales. Os lo detallo por si os cuadra — <em>es opt-in, la hipoteca funciona igual si decidís no vincular nada</em>:</p>
+
+                                <div class="mt-4 space-y-3 bg-[#f0f7fc] p-5 border border-[#cce4f1] rounded-lg">
+                                    <div class="flex justify-between items-center border-b border-[#cce4f1] pb-3">
+                                        <div>
+                                            <strong class="text-[#004481]">1. Nómina domiciliada (mínimo 600&nbsp;€/mes)</strong>
+                                            <p class="text-xs text-gray-600 mt-1">Ambos ya cumplís de sobra. Bonificación de <strong>−0,50%</strong> sobre el TIN → cuota ~<strong>820&nbsp;€/mes</strong> (44&nbsp;€ menos). Sin coste ni permanencia.</p>
+                                        </div>
+                                        <span class="font-bold text-[#1464A5] ml-4 shrink-0">−0,50%</span>
+                                    </div>
+                                    <div class="flex justify-between items-center border-b border-[#cce4f1] pb-3">
+                                        <div>
+                                            <strong class="text-[#004481]">2. Seguro Hogar BBVA</strong>
+                                            <p class="text-xs text-gray-600 mt-1">Cobertura estándar contenido + continente. Cuesta ~<strong>25&nbsp;€/mes</strong> pero rebaja el TIN <strong>−0,15%</strong> (~13&nbsp;€). <em>El seguro de hogar es obligatorio contratarlo con alguien — no tiene por qué ser con nosotros.</em></p>
+                                        </div>
+                                        <span class="font-bold text-[#1464A5] ml-4 shrink-0">−0,15%</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-2">
+                                        <div>
+                                            <strong class="text-[#004481]">3. Seguro de Vida BBVA</strong>
+                                            <p class="text-xs text-gray-600 mt-1">Opcional. Cuesta ~<strong>28&nbsp;€/mes</strong>, rebaja el TIN <strong>−0,20%</strong> (~17&nbsp;€). Se recomienda mucho para hipotecas conjuntas, pero se puede contratar aparte o más tarde.</p>
+                                        </div>
+                                        <span class="font-bold text-[#1464A5] ml-4 shrink-0">−0,20%</span>
+                                    </div>
+                                </div>
+
+                                <p class="mt-4">Con las <strong>tres vinculaciones</strong>, la cuota se queda en <strong>~774&nbsp;€/mes</strong> (92&nbsp;€ menos que sin bonificar). Restando lo que pagáis por los seguros, el ahorro neto es de <strong>~39&nbsp;€/mes</strong>. ¿Queréis que hablemos de esto con calma, o preferís que me centre en lanzar la pre-aprobación con la base y decidís vinculaciones más adelante?</p>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea4_3">
+                                <button id="replyBtn4_3" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 2.7: MARÍA PIDE OFERTA + CITA -->
+                    <div class="email-item pt-4" id="compose2_7">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA Asistente <span class="text-gray-500">&lt;asistente@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[80px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody2_7" class="hidden">
+                                        <p>Los números están mucho más claros ahora, gracias. Nómina ya la tenemos con vosotros (los dos), así que ese −0,50% entra sin hacer nada.</p>
+                                        <p class="mt-2">De los seguros preferimos <strong>decidir sin prisa</strong>. El de hogar seguramente lo hagamos con vosotros (por lo del bonificado), pero el de vida queremos mirarlo con calma — comparar con otras compañías antes de firmar nada.</p>
+                                        <p class="mt-3">Nos gustaría <strong>pedir ya la pre-aprobación</strong> con los 180.000&nbsp;€ y hablar en persona con un gestor para cerrar detalles y firmar. ¿Cómo lo hacemos? ¿Podéis mandarnos la oferta vinculante y una cita?</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn2_7" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.4: PETICIÓN CITA ENVIADA -->
+                    <div class="email-item pt-4" id="email4_4">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:45 (hace 10 minutos)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Los números están mucho más claros ahora, gracias. Nómina ya la tenemos con vosotros (los dos), así que ese −0,50% entra sin hacer nada.</p>
+                                <p class="mt-2">De los seguros preferimos <strong>decidir sin prisa</strong>. El de hogar seguramente lo hagamos con vosotros (por lo del bonificado), pero el de vida queremos mirarlo con calma — comparar con otras compañías antes de firmar nada.</p>
+                                <p class="mt-3">Nos gustaría <strong>pedir ya la pre-aprobación</strong> con los 180.000&nbsp;€ y hablar en persona con un gestor para cerrar detalles y firmar. ¿Cómo lo hacemos? ¿Podéis mandarnos la oferta vinculante y una cita?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.5: IA PROPONE GESTOR HUMANO -->
+                    <div class="email-item pt-4" id="email4_5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:46 (hace 9 minutos)</span>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon4_5" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Perfecto, María. Buena decisión lo del seguro de vida: es lo que siempre recomendamos a clientes, comparar antes de firmar. Cero problema, la hipoteca la lanzamos igual.</p>
+                                <p class="mt-4">Con todo lo hablado <strong>ya puedo lanzarte la pre-aprobación</strong>: 180.000&nbsp;€ a 25 años, fija TIN 3,10% con bonificación de −0,50% por nóminas domiciliadas. Cuota inicial <strong>~820&nbsp;€/mes</strong> (con hogar +25&nbsp;€ menos cuando la contratéis). Válida <strong>90 días</strong> desde hoy, tiempo de sobra para cerrar la compraventa.</p>
+                                <p class="mt-2">Para firmar la oferta vinculante y resolver las últimas dudas te agendo con <strong>Álvaro García</strong>, gestor especialista en hipotecas primera vivienda de tu oficina (BBVA Madrid — Paseo de la Castellana). Videollamada de <strong>30 minutos por Google Meet</strong>: revisa el borrador contigo en pantalla, os presenta al notario que suele trabajar con nosotros para agilizar la firma, y si todo cuadra reserva la fecha en la agenda del notario.</p>
+                                <p class="mt-4 font-semibold text-[#004481]">Estos son los huecos que tiene esta semana:</p>
+                                <div class="mt-3 flex gap-3 flex-wrap">
+                                    <div class="border border-[#1464A5] bg-white text-[#004481] px-4 py-2 rounded-md text-[13px] font-medium hover:bg-[#f0f7fc] cursor-pointer transition flex items-center gap-2">
+                                        <i class="fa-regular fa-calendar text-[#1464A5]"></i> Mañana, 18:00
+                                    </div>
+                                    <div class="border border-[#1464A5] bg-white text-[#004481] px-4 py-2 rounded-md text-[13px] font-medium hover:bg-[#f0f7fc] cursor-pointer transition flex items-center gap-2">
+                                        <i class="fa-regular fa-calendar text-[#1464A5]"></i> Jueves, 10:00
+                                    </div>
+                                    <div class="border border-[#1464A5] bg-white text-[#004481] px-4 py-2 rounded-md text-[13px] font-medium hover:bg-[#f0f7fc] cursor-pointer transition flex items-center gap-2">
+                                        <i class="fa-regular fa-calendar text-[#1464A5]"></i> Jueves, 16:30
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea4_5">
+                                <button id="replyBtn4_5" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 2.8: MARÍA ACEPTA REUNIÓN -->
+                    <div class="email-item pt-4" id="compose2_8">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA Asistente <span class="text-gray-500">&lt;asistente@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[80px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody2_8" class="hidden">
+                                        <p>¡Genial! Con la pre-aprobación en la mano podemos ya cerrar la señal del piso, así que gracias por la agilidad.</p>
+                                        <p class="mt-2">Nos viene perfecto el hueco del <strong>jueves a las 10:00</strong>. Mi pareja también estará conectado desde su portátil para revisar el borrador y firmar los dos a la vez.</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn2_8" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 4.6: ACEPTACIÓN ENVIADA -->
+                    <div class="email-item pt-4" id="email4_6">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:48 (hace 7 minutos)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>¡Genial! Con la pre-aprobación en la mano podemos ya cerrar la señal del piso, así que gracias por la agilidad.</p>
+                                <p class="mt-2">Nos viene perfecto el hueco del <strong>jueves a las 10:00</strong>. Mi pareja también estará conectado desde su portátil para revisar el borrador y firmar los dos a la vez.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 5: IA CONFIRMA CITA + PIDE CONSENTIMIENTO WHATSAPP -->
+                    <div class="email-item pt-4" id="email5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:50 (hace 5 minutos)</span>
+                                        <i class="fa-regular fa-face-smile cursor-pointer hover:text-gray-700" title="Añadir reacción"></i>
+                                        <i id="replyIcon5" class="fa-solid fa-reply cursor-pointer hover:text-gray-700" title="Responder"></i>
+                                        <i class="fa-solid fa-ellipsis-vertical cursor-pointer hover:text-gray-700"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Hecho, María. 🗓️ <strong>Cita reservada con Álvaro para el jueves a las 10:00.</strong> Te llegará la invitación de Google Meet en un correo aparte, con enlace independiente para tu pareja.</p>
+                                <p class="mt-3">Para que la reunión cunda, te dejo aquí el <strong>borrador de oferta vinculante</strong> con vuestros datos ya cumplimentados. Léedla con calma; Álvaro os resolverá cualquier duda en directo y, si todo cuadra, la firmáis al final de la videollamada con vuestros DNI electrónicos o Clave BBVA.</p>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 my-5 max-w-lg">
+                                    <div class="flex justify-between items-start border-b border-gray-200 pb-3 mb-3">
+                                        <div>
+                                            <p class="font-bold text-[#004481] text-lg">Oferta vinculante hipoteca</p>
+                                            <p class="text-xs text-[#1464A5] uppercase font-bold tracking-widest mt-1">Fija 25 años • Válida 90 días</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <p class="text-sm">Importe / LTV</p>
+                                        <p class="text-sm font-semibold text-right">180.000 € / 75%</p>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-2 text-gray-600">
+                                        <p class="text-sm">TIN bonificado (nómina)</p>
+                                        <p class="text-sm">2,60% (base 3,10% − 0,50%)</p>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-2 text-gray-600">
+                                        <p class="text-sm">Cuota mensual estimada</p>
+                                        <p class="text-sm text-right">~820 € (bonificada)</p>
+                                    </div>
+                                    <div class="flex justify-between items-center mb-4 text-gray-600">
+                                        <p class="text-sm">Tasación / Comisión apertura</p>
+                                        <p class="text-sm text-right text-[#16a34a]">Ambas gratis</p>
+                                    </div>
+                                    <button class="w-full bg-[#004481] hover:bg-[#003366] text-white font-bold py-3 rounded-lg flex justify-center items-center gap-2 transition cursor-pointer text-sm tracking-wide">
+                                        VER OFERTA COMPLETA
+                                    </button>
+                                </div>
+
+                                <p class="mt-4">Para que Álvaro pueda enviaros el enlace de la videollamada y un recordatorio cómodo (y, si surgiera cualquier imprevisto de última hora con la compraventa, reprogramar fácilmente), <strong>¿nos confirmas el consentimiento para contactarte por WhatsApp</strong> en el número asociado a tu perfil (+34 6**-***-***)?</p>
+
+                                <div class="mt-4 p-5 bg-[#f0f7fc] border border-[#cce4f1] rounded-xl shadow-sm flex items-start gap-3">
+                                    <i class="fa-brands fa-whatsapp text-[#16a34a] text-xl mt-1"></i>
+                                    <div>
+                                        <strong class="text-[#004481] text-[15px]">Contacto por WhatsApp</strong>
+                                        <p class="mt-1 text-[13px] text-[#004481]">Responde a este correo con un simple "OK" para darnos tu consentimiento.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex gap-3" id="replyArea5">
+                                <button id="replyBtn5" class="border border-gray-300 rounded-full px-6 py-2 text-[#444746] font-medium text-[14px] hover:bg-[#f1f3f4] transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-reply"></i> Responder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPOSE 3: MARÍA DA OK A WHATSAPP -->
+                    <div class="email-item pt-4" id="compose3">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0 z-10 shadow-sm">M</div>
+                            <div class="flex-1 border border-gray-200 rounded-xl shadow-lg bg-white overflow-hidden flex flex-col relative mt-1">
+                                <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between text-[14px] text-gray-700 bg-white"><div class="flex items-center"><i class="fa-solid fa-reply mr-3 text-gray-500 text-[13px]"></i><span>BBVA Asistente <span class="text-gray-500">&lt;asistente@bbva.es&gt;</span></span><i class="fa-solid fa-caret-down text-gray-500 text-[10px] ml-1"></i></div><i class="fa-solid fa-up-right-and-down-left-from-center text-gray-400 text-[12px] cursor-pointer" title="Pantalla completa"></i></div>
+                                <div class="p-5 text-[14px] text-[#202124] min-h-[80px] outline-none bg-white leading-relaxed cursor-text" contenteditable="false">
+                                    <div id="composeBody3" class="hidden">
+                                        <p>¡Perfecto, todo claro!</p>
+                                        <p class="mt-2">OK, tenéis mi consentimiento para contactarme por WhatsApp. Nos viene fenomenal tener ahí el enlace del Meet y los recordatorios, es como nos organizamos entre los dos. El jueves hablamos con Álvaro y cerramos.</p>
+                                        <p class="mt-2">Muchas gracias por gestionarlo así — la verdad es que empezar el día pensando "cómo abordamos la hipoteca" y terminarlo con pre-aprobación y cita cerrada ha sido una sorpresa muy agradable.</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pt-2 pb-1 border-t border-gray-100 bg-white">
+                                    <div class="flex items-center gap-2 text-gray-500 text-[13px] flex-wrap">
+                                        <i class="fa-solid fa-rotate-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-rotate-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="px-2 hover:bg-gray-100 rounded cursor-pointer">Sans Serif <i class="fa-solid fa-caret-down text-[10px] ml-0.5"></i></span>
+                                        <i class="fa-solid fa-text-height p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <span class="font-bold cursor-pointer hover:bg-gray-100 px-1.5 rounded">B</span>
+                                        <span class="italic cursor-pointer hover:bg-gray-100 px-1.5 rounded">I</span>
+                                        <span class="underline cursor-pointer hover:bg-gray-100 px-1.5 rounded">U</span>
+                                        <i class="fa-solid fa-palette p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <span class="w-px h-4 bg-gray-200"></span>
+                                        <i class="fa-solid fa-align-left p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ol p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-list-ul p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-outdent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-indent p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-quote-right p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                        <i class="fa-solid fa-strikethrough p-1 cursor-pointer hover:bg-gray-100 rounded"></i>
+                                    </div>
+                                </div>
+                                <div class="px-4 py-3 bg-white flex items-center justify-between">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex items-center bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full overflow-hidden shadow-sm transition">
+                                            <button id="sendBtn3" class="px-5 py-1.5 font-medium text-sm cursor-pointer">Enviar</button>
+                                            <span class="border-l border-blue-400 px-2 py-1.5 cursor-pointer hover:bg-[#0842a0]"><i class="fa-solid fa-caret-down text-[12px]"></i></span>
+                                        </div>
+                                        <div class="flex items-center gap-1 ml-2 text-gray-500 text-[14px]">
+                                            <span class="px-2 py-1 hover:bg-gray-100 rounded-full cursor-pointer font-bold text-[13px]">A<span class="text-[10px]">a</span></span>
+                                            <i class="fa-solid fa-paperclip p-1.5 hover:bg-gray-100 rounded-full cursor-pointer rotate-45"></i>
+                                            <i class="fa-solid fa-link p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-face-smile p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-brands fa-google-drive p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-regular fa-image p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-lock p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-pen p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                            <i class="fa-solid fa-ellipsis-vertical p-1.5 hover:bg-gray-100 rounded-full cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                    <i class="fa-regular fa-trash-can p-2 hover:bg-gray-100 rounded-full cursor-pointer text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 7: OK ENVIADO -->
+                    <div class="email-item pt-4" id="email7">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-lg shrink-0">M</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">María López <span class="text-xs font-normal text-gray-500">&lt;maria.lopez@gmail.com&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:52 (hace 1 minuto)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-6 border-b border-gray-100">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>¡Perfecto, todo claro!</p>
+                                <p class="mt-2">OK, tenéis mi consentimiento para contactarme por WhatsApp. Nos viene fenomenal tener ahí el enlace del Meet y los recordatorios, es como nos organizamos entre los dos. El jueves hablamos con Álvaro y cerramos.</p>
+                                <p class="mt-2">Muchas gracias por gestionarlo así — la verdad es que empezar el día pensando "cómo abordamos la hipoteca" y terminarlo con pre-aprobación y cita cerrada ha sido una sorpresa muy agradable.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMAIL 8: DESPEDIDA FINAL -->
+                    <div class="email-item pt-4" id="email8">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-10 h-10 border border-gray-200 rounded-full bg-[#004481] flex items-center justify-center shrink-0">
+                                <span class="text-white font-bold text-xs">B</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-[14px] text-[#202124]">BBVA Asistente <span class="text-xs font-normal text-gray-500">&lt;asistente@bbva.es&gt;</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-gray-500">
+                                        <span class="text-xs">14:53 (justo ahora)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pl-0 md:pl-12 mt-2 pb-12 border-b-0 border-gray-100 relative">
+                            <div class="text-[14px] text-[#202124] leading-relaxed max-w-3xl">
+                                <p>Canal activado, María 📱. Gracias a ti por la confianza.</p>
+                                <p class="mt-2">Álvaro os escribirá el jueves por WhatsApp con el enlace de la videollamada y un recordatorio una hora antes. En paralelo os llegan por correo la oferta vinculante y la lista de documentación que hay que preparar para el notario. <strong>Ánimo con el paso</strong> — comprar la primera vivienda es de esos momentos que se recuerdan.</p>
+                                <p class="mt-2">Hasta el jueves. <em>Creemos en oportunidades para todos.</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="newMessageBanner" class="message-banner">
+                        <span>Nuevo mensaje de <span id="bannerSenderName">BBVA Asistente</span></span>
+                        <span class="banner-link" id="showNewMessageBtn">Mostrar</span>
+                        <span class="banner-link" id="ignoreNewMessageBtn">Ignorar</span>
+                    </div>
+                    <!-- end emails -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const configModal = document.getElementById('configModal');
+            const modeRadios = document.getElementsByName('mode');
+            const delayConfig = document.getElementById('delayConfig');
+            const timeDelayInput = document.getElementById('timeDelay');
+            const startBtn = document.getElementById('startBtn');
+
+            modeRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'auto') {
+                        delayConfig.classList.remove('opacity-50', 'pointer-events-none');
+                    } else {
+                        delayConfig.classList.add('opacity-50', 'pointer-events-none');
+                    }
+                });
+            });
+
+            startBtn.addEventListener('click', () => {
+                const aiMode = document.querySelector('input[name="mode"]:checked').value;
+                const delayMs = parseFloat(timeDelayInput.value) * 1000;
+                configModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    configModal.style.display = 'none';
+                    iniciarFlujo(aiMode, delayMs);
+                }, 300);
+            });
+
+            function typeHTML(el, html, speed, onComplete) {
+                html = html.replace(/\s+/g, ' ').replace(/>\s+</g, '><').trim();
+                el.innerHTML = '';
+                el.classList.remove('hidden');
+                let i = 0;
+                let currentHTML = '';
+                let timeoutId = null;
+                let isSkipped = false;
+
+                const skipTyping = (e) => {
+                    if (e.key === "Alt" || e.key === "Control" || e.key === "Shift" || e.key === "Meta") return;
+                    isSkipped = true;
+                    clearTimeout(timeoutId);
+                    el.innerHTML = html;
+                    document.removeEventListener('keydown', skipTyping);
+                    const container = document.getElementById('scrollContainer');
+                    if (container) {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.bottom > window.innerHeight - 60) {
+                            container.scrollTop += (rect.bottom - window.innerHeight + 80);
+                        }
+                    }
+                    if (onComplete) onComplete();
+                };
+
+                document.addEventListener('keydown', skipTyping);
+
+                function type() {
+                    if (isSkipped) return;
+                    if (i < html.length) {
+                        let char = html.charAt(i);
+                        currentHTML += char;
+                        if (char === '<') {
+                            let tagEnd = html.indexOf('>', i);
+                            if (tagEnd !== -1) {
+                                currentHTML += html.substring(i + 1, tagEnd + 1);
+                                i = tagEnd;
+                            }
+                        }
+                        el.innerHTML = currentHTML + '<span class="typing-cursor">|</span>';
+                        i++;
+                        const container = document.getElementById('scrollContainer');
+                        if (container) {
+                            const rect = el.getBoundingClientRect();
+                            if (rect.bottom > window.innerHeight - 60) {
+                                container.scrollTop += 25;
+                            }
+                        }
+                        timeoutId = setTimeout(type, speed + Math.random() * 15);
+                    } else {
+                        el.innerHTML = currentHTML;
+                        document.removeEventListener('keydown', skipTyping);
+                        if (onComplete) onComplete();
+                    }
+                }
+                type();
+            }
+
+            function iniciarFlujo(aiMode, delayMs) {
+                const sequence = [
+                    { action: 'show', id: 'email1', type: 'auto', delay: 500 },
+                    { action: 'show', id: 'compose1', type: 'click', triggerBtn: 'replyBtn1', altTriggerBtn: 'replyIcon1', hideId: 'replyArea1' },
+                    { action: 'reveal_content', targetId: 'composeBody1', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose1', showId: 'email2', type: 'click', triggerBtn: 'sendBtn1' },
+
+                    { action: 'show', id: 'email3', type: 'ai_response', sender: 'BBVA Asistente' },
+                    { action: 'show', id: 'compose2', type: 'click', triggerBtn: 'replyBtn2', altTriggerBtn: 'replyIcon2', hideId: 'replyArea2' },
+                    { action: 'reveal_content', targetId: 'composeBody2', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose2', showId: 'email4', type: 'click', triggerBtn: 'sendBtn2' },
+
+                    { action: 'show', id: 'email4_1', type: 'ai_response', sender: 'BBVA Asistente' },
+                    { action: 'show', id: 'compose2_5', type: 'click', triggerBtn: 'replyBtn4_1', altTriggerBtn: 'replyIcon4_1', hideId: 'replyArea4_1' },
+                    { action: 'reveal_content', targetId: 'composeBody2_5', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose2_5', showId: 'email4_2', type: 'click', triggerBtn: 'sendBtn2_5' },
+
+                    { action: 'show', id: 'email4_3', type: 'ai_response', sender: 'BBVA Asistente' },
+                    { action: 'show', id: 'compose2_7', type: 'click', triggerBtn: 'replyBtn4_3', altTriggerBtn: 'replyIcon4_3', hideId: 'replyArea4_3' },
+                    { action: 'reveal_content', targetId: 'composeBody2_7', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose2_7', showId: 'email4_4', type: 'click', triggerBtn: 'sendBtn2_7' },
+
+                    { action: 'show', id: 'email4_5', type: 'ai_response', sender: 'BBVA Asistente' },
+                    { action: 'show', id: 'compose2_8', type: 'click', triggerBtn: 'replyBtn4_5', altTriggerBtn: 'replyIcon4_5', hideId: 'replyArea4_5' },
+                    { action: 'reveal_content', targetId: 'composeBody2_8', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose2_8', showId: 'email4_6', type: 'click', triggerBtn: 'sendBtn2_8' },
+
+                    { action: 'show', id: 'email5', type: 'ai_response', sender: 'BBVA Asistente' },
+                    { action: 'show', id: 'compose3', type: 'click', triggerBtn: 'replyBtn5', altTriggerBtn: 'replyIcon5', hideId: 'replyArea5' },
+                    { action: 'reveal_content', targetId: 'composeBody3', type: 'keydown' },
+                    { action: 'replace', hideId: 'compose3', showId: 'email7', type: 'click', triggerBtn: 'sendBtn3' },
+
+                    { action: 'show', id: 'email8', type: 'ai_response', sender: 'BBVA Asistente' }
+                ];
+
+                const container = document.getElementById('scrollContainer');
+                let currentStep = 0;
+
+                function animateIn(el) {
+                    el.classList.add('active');
+                    void el.offsetWidth;
+                    el.classList.add('visible');
+                }
+
+                function scrollAfter(targetEl) {
+                    setTimeout(() => {
+                        const parentItem = targetEl.closest('.email-item') || targetEl;
+                        const topPos = parentItem.offsetTop - 70;
+                        container.scrollTo({ top: topPos, behavior: 'smooth' });
+                    }, 50);
+                }
+
+                function showNext() {
+                    if (currentStep >= sequence.length) return;
+                    const step = sequence[currentStep];
+                    let targetEl = null;
+
+                    if (step.action === 'show') {
+                        targetEl = document.getElementById(step.id);
+                        if (targetEl) animateIn(targetEl);
+                        if (step.hideId) {
+                            const hEl = document.getElementById(step.hideId);
+                            if (hEl) hEl.style.display = 'none';
+                        }
+                    } else if (step.action === 'replace') {
+                        const hideEl = document.getElementById(step.hideId);
+                        targetEl = document.getElementById(step.showId);
+                        if (hideEl) {
+                            hideEl.classList.remove('visible', 'active');
+                            hideEl.style.display = 'none';
+                        }
+                        if (targetEl) animateIn(targetEl);
+                    } else if (step.action === 'reveal_content') {
+                        const contentEl = document.getElementById(step.targetId);
+                        if (contentEl) {
+                            if (!contentEl.dataset.typed) {
+                                contentEl.dataset.typed = 'true';
+                                const htmlContent = contentEl.innerHTML;
+                                typeHTML(contentEl, htmlContent, 10);
+                            } else {
+                                contentEl.classList.remove('hidden');
+                            }
+                        }
+                        targetEl = contentEl;
+                    }
+
+                    if (targetEl) scrollAfter(targetEl);
+                    currentStep++;
+                    setupTriggerForCurrentStep();
+                }
+
+                function triggerNewMessageAlert(step) {
+                    const banner = document.getElementById('newMessageBanner');
+                    const targetEl = document.getElementById(step.id);
+                    const senderName = step.sender || 'BBVA';
+
+                    document.getElementById('bannerSenderName').innerText = senderName;
+                    targetEl.parentNode.insertBefore(banner, targetEl);
+
+                    banner.style.display = 'flex';
+                    void banner.offsetWidth;
+                    banner.classList.add('visible-banner');
+
+                    setTimeout(() => {
+                        const topPos = banner.offsetTop - 70;
+                        container.scrollTo({ top: topPos, behavior: 'smooth' });
+                    }, 50);
+
+                    const showBtn = document.getElementById('showNewMessageBtn');
+                    const ignoreBtn = document.getElementById('ignoreNewMessageBtn');
+
+                    const onShow = () => {
+                        banner.classList.remove('visible-banner');
+                        setTimeout(() => {
+                            banner.style.display = 'none';
+                            showNext();
+                        }, 300);
+                        showBtn.removeEventListener('click', onShow);
+                        ignoreBtn.removeEventListener('click', onIgnore);
+                    };
+
+                    const onIgnore = () => {
+                        banner.classList.remove('visible-banner');
+                        setTimeout(() => banner.style.display = 'none', 300);
+                        showBtn.removeEventListener('click', onShow);
+                        ignoreBtn.removeEventListener('click', onIgnore);
+                    };
+
+                    showBtn.addEventListener('click', onShow);
+                    ignoreBtn.addEventListener('click', onIgnore);
+                }
+
+                function setupTriggerForCurrentStep() {
+                    if (currentStep >= sequence.length) return;
+                    const nextStep = sequence[currentStep];
+
+                    if (nextStep.type === 'auto') {
+                        setTimeout(showNext, nextStep.delay || 0);
+                    } else if (nextStep.type === 'click') {
+                        const btn = document.getElementById(nextStep.triggerBtn);
+                        const altBtn = nextStep.altTriggerBtn ? document.getElementById(nextStep.altTriggerBtn) : null;
+                        const onClick = function() {
+                            if (btn) btn.removeEventListener('click', onClick);
+                            if (altBtn) altBtn.removeEventListener('click', onClick);
+                            showNext();
+                        };
+                        if (btn) btn.addEventListener('click', onClick);
+                        if (altBtn) altBtn.addEventListener('click', onClick);
+                    } else if (nextStep.type === 'keydown') {
+                        const revealHandler = (e) => {
+                            if (e.key !== "Alt" && e.key !== "Control" && e.key !== "Shift" && e.key !== "Meta") {
+                                e.preventDefault();
+                                document.removeEventListener('keydown', revealHandler);
+                                showNext();
+                            }
+                        };
+                        document.addEventListener('keydown', revealHandler);
+                    } else if (nextStep.type === 'ai_response') {
+                        const triggerFn = () => { triggerNewMessageAlert(nextStep); };
+                        if (aiMode === 'auto') {
+                            setTimeout(triggerFn, delayMs);
+                        } else {
+                            const aiKeydownHandler = (e) => {
+                                if (e.key !== "Alt" && e.key !== "Control" && e.key !== "Shift" && e.key !== "Meta") {
+                                    document.removeEventListener('keydown', aiKeydownHandler);
+                                    triggerFn();
+                                }
+                            };
+                            document.addEventListener('keydown', aiKeydownHandler);
+                        }
+                    }
+                }
+
+                setupTriggerForCurrentStep();
+            }
+        });
+    </script>
+</body>
+</html>
